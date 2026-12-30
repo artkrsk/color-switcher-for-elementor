@@ -1,7 +1,4 @@
 overrides:
-  # archiver still asks for readdir-glob 3, whose minimatch 10 has open advisories;
-  # readdir-glob 4 is the same code on minimatch 11. Drop this once archiver takes it.
-  'readdir-glob@3>minimatch': ^11.0.8
   # @wordpress/env still asks for rimraf 5, whose glob 10 and minimatch 9 have open
   # advisories; rimraf 6 only dropped old Node versions. Drop this once wp-env takes it.
   '@wordpress/env>rimraf': ^6.1.5
