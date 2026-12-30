@@ -23,6 +23,6 @@
   "ignoreDependencies": ["@wordpress/env"],
   "ignorePatterns": ["dist/**", "vendor/**", "vendor-prefixed/**", "src/php/**", "docs/**"],
   "ignoreExportsUsedInFile": true,
-  "duplicates": { "minOccurrences": 3 },
+  "duplication": { "minOccurrences": 3 },
   "health": { "ignore": ["**/*.test.ts", "tests/e2e/**"] }
 }
