@@ -31,7 +31,16 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     // Firefox drives the POLYFILLED tier, and is the only thing anywhere in
     // the repo that does. Its scrub runs through WAAPI against the polyfill's
-    // ViewTimeline; a stubbed one can't tell us that path still works.
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } }
+    // ViewTimeline; a stubbed one can't tell us that path still works. Firefox
+    // has scroll timelines of its own since 159, so they are switched off here.
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        launchOptions: {
+          firefoxUserPrefs: { 'layout.css.scroll-driven-animations.enabled': false }
+        }
+      }
+    }
   ]
 })

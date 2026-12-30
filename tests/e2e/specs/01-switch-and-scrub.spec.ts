@@ -28,12 +28,16 @@ const sectionHeight = async (page: import('@playwright/test').Page, id: string):
     `[data-id="${id}"]`
   )
 
-/** Document-space top of a section, so scrolling targets are stable. */
+/**
+ * Document-space top of a section, so scrolling targets are stable. Rounded up:
+ * sections start on fractions of a pixel, and browsers disagree on whether a
+ * scroll to one leaves a sliver of the previous section on the trigger line.
+ */
 const sectionTop = async (page: import('@playwright/test').Page, id: string): Promise<number> =>
   page.evaluate((selector) => {
     const element = document.querySelector(selector)
 
-    return element ? element.getBoundingClientRect().top + window.scrollY : 0
+    return element ? Math.ceil(element.getBoundingClientRect().top + window.scrollY) : 0
   }, `[data-id="${id}"]`)
 
 /**
